@@ -1,0 +1,58 @@
+{
+  "manifest_version": 3,
+  "name": "iT邦幫忙輔助工具",
+  "version": "1.0.0",
+  "description": "專為iT邦幫忙設計的編輯輔助工具，提供更好的寫作體驗",
+  "icons": {
+    "16": "assets/icon16.png",
+    "48": "assets/icon48.png",
+    "128": "assets/icon128.png"
+  },
+  "background": {
+    "service_worker": "js/background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "iT邦幫忙輔助工具"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://ithelp.ithome.com.tw/articles/*/draft",
+        "https://ithelp.ithome.com.tw/articles/*/edit",
+        "https://ithelp.ithome.com.tw/articles/*"
+      ],
+      "js": [
+        "js/content.js"
+      ],
+      "css": [
+        "css/content.css"
+      ],
+      "run_at": "document_end",
+      "all_frames": false
+    }
+  ],
+  "permissions": [
+    "activeTab",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://ithelp.ithome.com.tw/*"
+  ],
+  "commands": {
+    "toggle-toolbar": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+T",
+        "mac": "Command+Shift+T"
+      },
+      "description": "切換工具列顯示/隱藏"
+    },
+    "toggle-extension": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+E",
+        "mac": "Command+Shift+E"
+      },
+      "description": "啟用/停用擴充功能"
+    }
+  }
+}

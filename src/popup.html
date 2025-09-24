@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>iT邦幫忙輔助工具</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      width: 300px;
+      min-height: 350px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+      color: #333;
+    }
+
+    .container {
+      padding: 16px;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 16px;
+      gap: 12px;
+    }
+
+    .logo {
+      width: 40px;
+      height: 40px;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+    }
+
+    .header h1 {
+      color: white;
+      font-size: 16px;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .card {
+      background: white;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .card h3 {
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #333;
+    }
+
+    .toggle-switch {
+      position: relative;
+      display: inline-block;
+      width: 40px;
+      height: 20px;
+    }
+
+    .toggle-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #ccc;
+      transition: .3s;
+      border-radius: 20px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 16px;
+      width: 16px;
+      left: 2px;
+      bottom: 2px;
+      background-color: white;
+      transition: .3s;
+      border-radius: 50%;
+    }
+
+    input:checked+.slider {
+      background-color: #3b82f6;
+    }
+
+    input:checked+.slider:before {
+      transform: translateX(20px);
+    }
+
+    .control-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .control-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .control-label {
+      font-size: 12px;
+      color: #666;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 8px 12px;
+      border: none;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      background: #3b82f6;
+      color: white;
+    }
+
+    .btn:hover {
+      background: #1d4ed8;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .footer p {
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 10px;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="header">
+      <img src="assets/icon48.png" alt="iT邦幫忙輔助工具" class="logo">
+      <h1>iT邦幫忙輔助工具</h1>
+    </div>
+
+    <div class="card">
+      <h3>☕ 買杯咖啡支持</h3>
+      <p style="font-size: 11px; color: #666; margin-bottom: 12px; line-height: 1.4;">
+        如果您喜歡這個工具，請考慮買杯咖啡支持開發者繼續開發更多實用功能！
+      </p>
+      <button class="btn" id="buyMeCoffeeBtn" style="background: #ff6b35;">
+        ☕ Buy Me a Coffee
+      </button>
+    </div>
+
+    <div class="card">
+      <h3>📱 追蹤我們</h3>
+      <p style="font-size: 11px; color: #666; margin-bottom: 12px; line-height: 1.4;">
+        關注我們的 Threads 帳號，獲取最新開發動態和技術分享！
+      </p>
+      <button class="btn" id="followThreadsBtn" style="background: #000;">
+        🧵 追蹤 @bing_sunzhi
+      </button>
+    </div>
+
+    <div class="card">
+      <h3>💝 感謝支持</h3>
+      <div style="font-size: 10px; color: #666; line-height: 1.4;">
+        <p>您的支持是我們持續開發的動力！</p>
+        <p>每一個贊助都讓我們能夠投入更多時間來改善工具品質。</p>
+        <p style="margin-top: 8px; font-weight: 500; color: #333;">
+          🙏 感謝您的慷慨支持！
+        </p>
+      </div>
+    </div>
+
+    <div class="footer">
+      <p>版本 1.0.0</p>
+    </div>
+  </div>
+
+  <script src="js/popup.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,148 @@
+/**
+ * IT鐵人賽輔助編輯擴充工具 - 簡潔版 CSS
+ * 只專注於基本功能：白色透明背景、垂直懸浮、可拖拽
+ */
+
+/* 主要工具列容器 */
+.it-ironman-vertical-toolbar {
+  position: fixed !important;
+  left: 15px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  z-index: 9999 !important;
+
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+
+  width: 40px !important;
+  max-height: 80vh !important;
+
+  /* 白色透明背景 */
+  background: rgba(255, 255, 255, 0.9) !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  border-radius: 10px !important;
+
+
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1) !important;
+  backdrop-filter: blur(10px) !important;
+
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+}
+
+/* 工具列按鈕 - 保持原始樣式，只調整基本屬性 */
+.it-ironman-vertical-toolbar a {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  width: 32px !important;
+  height: 32px !important;
+  margin: 2px 0 !important;
+
+  border-radius: 6px !important;
+  text-decoration: none !important;
+  cursor: pointer !important;
+
+  transition: background-color 0.2s ease !important;
+}
+
+/* 按鈕 hover 效果 */
+.it-ironman-vertical-toolbar a:hover {
+  background: rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Font Awesome 圖示 */
+.it-ironman-vertical-toolbar .fa,
+.it-ironman-vertical-toolbar a i.fa {
+  font-family: FontAwesome !important;
+  font-style: normal !important;
+  font-weight: normal !important;
+  font-size: 14px !important;
+  color: inherit !important;
+}
+
+/* 文字按鈕（如預覽按鈕） */
+.it-ironman-vertical-toolbar a {
+  font-size: 10px !important;
+  font-weight: normal !important;
+  text-align: center !important;
+  line-height: 1 !important;
+  color: inherit !important;
+}
+
+/* 覆蓋 Font Awesome 圖示的字體大小 */
+.it-ironman-vertical-toolbar a i.fa {
+  font-size: 14px !important;
+}
+
+/* 分隔符 */
+.it-ironman-vertical-toolbar .separator {
+  width: 20px !important;
+  height: 1px !important;
+  background: rgba(0, 0, 0, 0.2) !important;
+  margin: 4px 0 !important;
+  display: block !important;
+}
+
+/* 拖拽手柄 */
+.it-ironman-drag-handle {
+  width: 100% !important;
+  height: 14px !important;
+  background: rgba(0, 0, 0, 0.1) !important;
+  border-radius: 6px 6px 0 0 !important;
+  margin-bottom: 4px !important;
+
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  font-size: 9px !important;
+  cursor: move !important;
+  user-select: none !important;
+}
+
+.it-ironman-drag-handle:hover {
+  background: rgba(0, 0, 0, 0.2) !important;
+}
+
+
+/* 拖拽狀態 */
+.it-ironman-vertical-toolbar.dragging {
+  cursor: grabbing !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Notion 匯入按鈕特殊樣式 */
+.it-ironman-import-btn {
+  background: rgba(33, 150, 243, 0.1) !important;
+  border: 1px solid rgba(33, 150, 243, 0.3) !important;
+}
+
+.it-ironman-import-btn:hover {
+  background: rgba(33, 150, 243, 0.2) !important;
+  border-color: rgba(33, 150, 243, 0.5) !important;
+}
+
+.it-ironman-import-btn .fa {
+  color: #2196F3 !important;
+}
+
+
+/* 進入動畫 */
+@keyframes slideIn {
+  from {
+    transform: translateX(-100%) translateY(-50%);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0) translateY(-50%);
+    opacity: 1;
+  }
+}
+
+.it-ironman-vertical-toolbar {
+  animation: slideIn 0.3s ease-out;
+}
